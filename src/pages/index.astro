@@ -235,36 +235,51 @@ footer{background:var(--surface);margin-top:24px}
 .c-ring{fill:var(--ring)}.c-ring-d{fill:var(--ring-d)}
 
 /* two lines of work */
-/* data foundation that opens into the two verticals */
-#work .wrap{position:relative}
-.base{display:flex;flex-direction:column;align-items:center;gap:12px;margin:40px 0 58px;position:relative;z-index:3}
-.base .cap{display:flex;align-items:center;gap:9px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.base .cap i{font-style:normal;margin:0 4px}
-.base .cap b{font-weight:500;color:var(--text)}
-.eip{width:24px;height:24px;flex:none;overflow:visible}
-.eip .eb{fill:none;stroke:var(--text);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.faq{border-top:1px solid var(--hairline)}
+.qa{border-bottom:1px solid var(--hairline)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 0;font-size:16.5px;color:var(--text)}
+.qa summary::-webkit-details-marker{display:none}
+.qa .qn{font:500 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--faint);min-width:42px}
+.qa summary i{margin-left:auto;width:12px;height:12px;position:relative;flex:none}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1.3px;background:var(--muted);transition:transform .2s}
+.qa summary i::after{transform:rotate(90deg)}
+.qa[open] summary i::after{transform:rotate(0)}
+.qa p{margin:-6px 0 20px 56px;color:var(--muted);font-size:15px;line-height:1.6;max-width:640px}
+@media (max-width:560px){.qa p{margin-left:0}.qa summary{font-size:15.5px}}
+/* lab notebook: numbered sections, figure captions, the Nevarro loop */
+.eyebrow .sn{color:var(--ember);margin-right:10px;letter-spacing:.06em}
+.fig{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+.line-card .artbox .fig{margin-top:6px}
+.loopfig{margin:44px 0 40px;padding:28px 30px 22px;border:1px solid var(--hairline);border-radius:var(--r);background:var(--surface);background-image:radial-gradient(circle,color-mix(in srgb,var(--faint) 32%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.loop{display:block;width:100%;height:auto;overflow:visible}
+.lp-tall{display:none}
+.loop .lp-t{font:500 10.5px var(--mono);letter-spacing:.14em;fill:var(--faint)}
+.loop .lp-e{fill:var(--ember)}
+.loop .lp-l{font:500 11px var(--mono);letter-spacing:.12em;fill:var(--text)}
+.loop .lp-l.sm{font-size:9.5px;letter-spacing:.08em}
+.loop .lp-s{font:400 12.5px var(--sans);fill:var(--muted)}
+.loop .lp-r{font:400 15px var(--sans);fill:var(--text)}
+.loop .lp-box{fill:var(--canvas);stroke:var(--border);stroke-width:1}
+.loop .lp-core{fill:var(--canvas);stroke:var(--ember);stroke-width:1.3}
+.loop .lp-h{stroke:var(--hairline);stroke-width:1}
+.loop .lp-w{fill:none;stroke:var(--faint);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:0 6;opacity:.8}
+.loop .lp-ret{opacity:.55}
+.loop .lp-bg{fill:var(--surface)}
+.loop .lp-d{fill:var(--ember)}.loop .lp-d.t1{opacity:.45}.loop .lp-d.t2{opacity:.18}
+.loop .lp-df{fill:var(--faint)}
+.loop .eip{overflow:visible}
+.eip .eb{fill:none;stroke:var(--text);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .eip .w{fill:var(--faint);animation:win 6s ease-in-out infinite}
 .eip .w:nth-of-type(2){animation-delay:1s}.eip .w:nth-of-type(3){animation-delay:2s}.eip .w:nth-of-type(4){animation-delay:3s}.eip .w:nth-of-type(5){animation-delay:4s}.eip .w:nth-of-type(6){animation-delay:5s}
 @keyframes win{0%,12%,30%,100%{fill:var(--faint)}16%,26%{fill:var(--ember)}}
-.src{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--hairline);border-radius:999px;padding:5px}
-.src span{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:var(--canvas);border:1px solid var(--border);border-radius:999px;padding:8px 13px 7px;white-space:nowrap;animation:lit 4.8s ease-in-out infinite}
-.src span:nth-of-type(2){animation-delay:.3s}.src span:nth-of-type(3){animation-delay:.6s}.src span:nth-of-type(4){animation-delay:.9s}
-.src b{font:400 13px/1 var(--mono);color:var(--ember)}
-@keyframes lit{0%,8%,30%,100%{border-color:var(--border);color:var(--text)}15%,20%{border-color:var(--ember);color:var(--ember)}}
-.fork{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-.fork .fw{fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-dasharray:0 7;opacity:.75}
-.fork .fd{fill:var(--ember)}
-.fork .fd.t1{opacity:.45}.fork .fd.t2{opacity:.18}
-.fork .fe{fill:var(--ember)}
-@media (max-width:920px){.base{margin:30px 0 22px}}
-@media (max-width:440px){.src{gap:4px;padding:4px}.src span{font-size:9px;letter-spacing:.06em;padding:7px 8px 6px}.src b{font-size:10px}}
+@media (max-width:760px){.lp-wide{display:none}.lp-tall{display:block;max-width:360px;margin:0 auto}.loopfig{padding:22px 16px 18px;margin:32px 0 28px}}
 /* a page broken into data and rebuilt (NEV art) */
 .art .pg{animation:pg 5s ease-in-out infinite}
 .art .px{fill:var(--faint);transform-box:fill-box;transform-origin:center;animation:px 5s ease-out infinite}
 .art .px.e{fill:var(--ember)}
 @keyframes pg{0%,14%{opacity:1}20%,74%{opacity:0}82%,100%{opacity:1}}
 @keyframes px{0%,12%{transform:scale(.6);opacity:0}20%,72%{transform:none;opacity:1}82%,100%{transform:none;opacity:0}}
-@media (prefers-reduced-motion:reduce){.src span,.eip .w{animation:none}.fork .fd{display:none}.art .pg,.art .px{animation:none}.art .px{opacity:0}}
+@media (prefers-reduced-motion:reduce){.eip .w{animation:none}.loop .lp-d{display:none}.art .pg,.art .px{animation:none}.art .px{opacity:0}}
 .two.split{gap:14px;background:none;border:0;border-radius:0;overflow:visible}
 .two.split>.card{border:1px solid var(--hairline);border-radius:var(--r);overflow:hidden}
 .line-card{display:flex;flex-direction:column;padding:0;color:inherit}
@@ -371,12 +386,11 @@ footer{background:var(--surface);margin-top:24px}
   <section class="band" id="work">
     <div class="wrap">
       <div class="head rev">
-        <div class="eyebrow">What we do</div>
+        <div class="eyebrow"><span class="sn">( 01 )</span>What we do</div>
         <h2>Owned intelligence, built on <em>real-world data</em>.</h2>
         <p class="lead">We do not rent our intelligence. We build it on the records, systems and workflows that real enterprises run on. The data stays with the enterprise; we acquire the commercial rights to train on it. Two distinct businesses are built on that foundation.</p>
       </div>
-      <div class="base rev"><div class="cap"><svg class="eip" viewBox="0 0 24 24" aria-hidden="true"><path class="eb" d="M5 21 V5.5 a1.5 1.5 0 0 1 1.5 -1.5 h11 a1.5 1.5 0 0 1 1.5 1.5 V21 M2.5 21 H21.5"/><rect class="w" x="8" y="7" width="3" height="3" rx=".6"/><rect class="w" x="13" y="7" width="3" height="3" rx=".6"/><rect class="w" x="8" y="11.5" width="3" height="3" rx=".6"/><rect class="w" x="13" y="11.5" width="3" height="3" rx=".6"/><rect class="w" x="8" y="16" width="3" height="3" rx=".6"/><rect class="w" x="13" y="16" width="3" height="5" rx=".6"/></svg><span>Our foundation <i>·</i> <b>Enterprise IP</b></span></div><div class="src"><span>Records</span><b>+</b><span>Systems</span><b>+</b><span>Workflows</span><b>+</b><span>Outcomes</span></div></div>
-      <svg class="fork" aria-hidden="true"></svg>
+      <figure class="loopfig rev"><svg class="loop lp-wide" viewBox="0 0 1016 266" role="img" aria-label="Enterprise records, systems and workflows plug into what Nevarro owns: rights, models and environments. Out come services, including white-label, and our own models, tested in-house and fed back."><g transform="translate(0 6) scale(.62)" class="eip"><path class="eb" d="M5 21 V5.5 a1.5 1.5 0 0 1 1.5 -1.5 h11 a1.5 1.5 0 0 1 1.5 1.5 V21 M2.5 21 H21.5"/><rect class="w" x="8" y="7" width="3" height="3" rx=".6"/><rect class="w" x="13" y="7" width="3" height="3" rx=".6"/><rect class="w" x="8" y="11.5" width="3" height="3" rx=".6"/><rect class="w" x="13" y="11.5" width="3" height="3" rx=".6"/><rect class="w" x="8" y="16" width="3" height="3" rx=".6"/><rect class="w" x="13" y="16" width="3" height="5" rx=".6"/></g><text class="lp-t" x="22" y="18">PLUGS IN · ENTERPRISE IP</text><rect class="lp-box" x="0" y="44" width="200" height="40" rx="20"/><text class="lp-l" x="100" y="68" text-anchor="middle">RECORDS</text><rect class="lp-box" x="0" y="100" width="200" height="40" rx="20"/><text class="lp-l" x="100" y="124" text-anchor="middle">SYSTEMS</text><rect class="lp-box" x="0" y="156" width="200" height="40" rx="20"/><text class="lp-l" x="100" y="180" text-anchor="middle">WORKFLOWS</text><path class="lp-w" d="M200 64 C290 64 290 116 380 116"/><path class="lp-w" d="M200 120 C290 120 290 116 380 116"/><path class="lp-w" d="M200 176 C290 176 290 116 380 116"/><path class="lp-w" d="M636 116 C726 116 726 76 816 76"/><path class="lp-w" d="M636 116 C726 116 726 156 816 156"/><path class="lp-w lp-ret" d="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/><rect class="lp-core" x="380" y="36" width="256" height="160" rx="12"/><text class="lp-t lp-e" x="508" y="62" text-anchor="middle">NEVARRO OWNS</text><path class="lp-h" d="M396 76 H620 M396 116 H620 M396 152 H620"/><text class="lp-r" x="508" y="102" text-anchor="middle">Rights</text><text class="lp-r" x="508" y="138" text-anchor="middle">Models</text><text class="lp-r" x="508" y="176" text-anchor="middle">Environments</text><text class="lp-t" x="816" y="18">COMES OUT</text><rect class="lp-box" x="816" y="44" width="200" height="64" rx="10"/><text class="lp-l" x="834" y="72">SERVICES</text><text class="lp-s" x="834" y="91">including white-label</text><text class="lp-t lp-e" x="1000" y="72" text-anchor="end">01</text><rect class="lp-box" x="816" y="124" width="200" height="64" rx="10"/><text class="lp-l" x="834" y="152">OUR OWN MODELS</text><text class="lp-s" x="834" y="171">built and tested in-house</text><text class="lp-t lp-e" x="1000" y="152" text-anchor="end">02</text><rect class="lp-bg" x="398" y="241" width="220" height="18"/><text class="lp-t" x="508" y="254" text-anchor="middle">TESTED IN-HOUSE · FED BACK</text><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M200 64 C290 64 290 116 380 116"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M200 64 C290 64 290 116 380 116"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M200 64 C290 64 290 116 380 116"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M200 64 C290 64 290 116 380 116"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M200 64 C290 64 290 116 380 116"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M200 64 C290 64 290 116 380 116"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M200 120 C290 120 290 116 380 116"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M200 120 C290 120 290 116 380 116"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M200 120 C290 120 290 116 380 116"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M200 120 C290 120 290 116 380 116"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M200 120 C290 120 290 116 380 116"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M200 120 C290 120 290 116 380 116"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M200 176 C290 176 290 116 380 116"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M200 176 C290 176 290 116 380 116"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M200 176 C290 176 290 116 380 116"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M200 176 C290 176 290 116 380 116"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M200 176 C290 176 290 116 380 116"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M200 176 C290 176 290 116 380 116"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M636 116 C726 116 726 76 816 76"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M636 116 C726 116 726 76 816 76"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M636 116 C726 116 726 76 816 76"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M636 116 C726 116 726 76 816 76"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M636 116 C726 116 726 76 816 76"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M636 116 C726 116 726 76 816 76"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M636 116 C726 116 726 156 816 156"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M636 116 C726 116 726 156 816 156"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M636 116 C726 116 726 156 816 156"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M636 116 C726 116 726 156 816 156"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M636 116 C726 116 726 156 816 156"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M636 116 C726 116 726 156 816 156"/></circle><circle class="lp-d lp-df" r="3"><animateMotion dur="7s" begin="-7.00s" repeatCount="indefinite" path="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/></circle><circle class="lp-d lp-df t1" r="2.4"><animateMotion dur="7s" begin="-6.78s" repeatCount="indefinite" path="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/></circle><circle class="lp-d lp-df t2" r="1.9"><animateMotion dur="7s" begin="-6.57s" repeatCount="indefinite" path="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/></circle><circle class="lp-d lp-df" r="3"><animateMotion dur="7s" begin="-10.50s" repeatCount="indefinite" path="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/></circle><circle class="lp-d lp-df t1" r="2.4"><animateMotion dur="7s" begin="-10.28s" repeatCount="indefinite" path="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/></circle><circle class="lp-d lp-df t2" r="1.9"><animateMotion dur="7s" begin="-10.07s" repeatCount="indefinite" path="M916 188 V238 Q916 250 904 250 H112 Q100 250 100 238 V196"/></circle></svg><svg class="loop lp-tall" viewBox="0 0 360 470" aria-hidden="true"><g transform="translate(0 2) scale(.62)" class="eip"><path class="eb" d="M5 21 V5.5 a1.5 1.5 0 0 1 1.5 -1.5 h11 a1.5 1.5 0 0 1 1.5 1.5 V21 M2.5 21 H21.5"/><rect class="w" x="8" y="7" width="3" height="3" rx=".6"/><rect class="w" x="13" y="7" width="3" height="3" rx=".6"/><rect class="w" x="8" y="11.5" width="3" height="3" rx=".6"/><rect class="w" x="13" y="11.5" width="3" height="3" rx=".6"/><rect class="w" x="8" y="16" width="3" height="3" rx=".6"/><rect class="w" x="13" y="16" width="3" height="5" rx=".6"/></g><text class="lp-t" x="22" y="14">PLUGS IN · ENTERPRISE IP</text><rect class="lp-box" x="0" y="28" width="110" height="36" rx="18"/><text class="lp-l sm" x="55" y="50" text-anchor="middle">RECORDS</text><rect class="lp-box" x="125" y="28" width="110" height="36" rx="18"/><text class="lp-l sm" x="180" y="50" text-anchor="middle">SYSTEMS</text><rect class="lp-box" x="250" y="28" width="110" height="36" rx="18"/><text class="lp-l sm" x="305" y="50" text-anchor="middle">WORKFLOWS</text><path class="lp-w" d="M55 64 C55 100 180 96 180 130"/><path class="lp-w" d="M180 64 C180 100 180 96 180 130"/><path class="lp-w" d="M305 64 C305 100 180 96 180 130"/><path class="lp-w" d="M180 300 C180 334 88 332 88 366"/><path class="lp-w" d="M180 300 C180 334 272 332 272 366"/><rect class="lp-core" x="40" y="130" width="280" height="170" rx="12"/><text class="lp-t lp-e" x="180" y="156" text-anchor="middle">NEVARRO OWNS</text><path class="lp-h" d="M56 170 H304 M56 213 H304 M56 250 H304"/><text class="lp-r" x="180" y="197" text-anchor="middle">Rights</text><text class="lp-r" x="180" y="236" text-anchor="middle">Models</text><text class="lp-r" x="180" y="280" text-anchor="middle">Environments</text><rect class="lp-box" x="0" y="366" width="176" height="64" rx="10"/><text class="lp-l sm" x="14" y="392">SERVICES</text><text class="lp-s" x="14" y="411">incl. white-label</text><text class="lp-t lp-e" x="164" y="392" text-anchor="end">01</text><rect class="lp-box" x="184" y="366" width="176" height="64" rx="10"/><text class="lp-l sm" x="198" y="392">OWN MODELS</text><text class="lp-s" x="198" y="411">tested in-house</text><text class="lp-t lp-e" x="348" y="392" text-anchor="end">02</text><text class="lp-t" x="180" y="460" text-anchor="middle">↺ TESTED IN-HOUSE · FED BACK</text><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M55 64 C55 100 180 96 180 130"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M55 64 C55 100 180 96 180 130"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M55 64 C55 100 180 96 180 130"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M55 64 C55 100 180 96 180 130"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M55 64 C55 100 180 96 180 130"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M55 64 C55 100 180 96 180 130"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M180 64 C180 100 180 96 180 130"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M180 64 C180 100 180 96 180 130"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M180 64 C180 100 180 96 180 130"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M180 64 C180 100 180 96 180 130"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M180 64 C180 100 180 96 180 130"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M180 64 C180 100 180 96 180 130"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M305 64 C305 100 180 96 180 130"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M305 64 C305 100 180 96 180 130"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M305 64 C305 100 180 96 180 130"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M305 64 C305 100 180 96 180 130"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M305 64 C305 100 180 96 180 130"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M305 64 C305 100 180 96 180 130"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M180 300 C180 334 88 332 88 366"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M180 300 C180 334 88 332 88 366"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M180 300 C180 334 88 332 88 366"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M180 300 C180 334 88 332 88 366"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M180 300 C180 334 88 332 88 366"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M180 300 C180 334 88 332 88 366"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M180 300 C180 334 272 332 272 366"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-2.52s" repeatCount="indefinite" path="M180 300 C180 334 272 332 272 366"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-2.44s" repeatCount="indefinite" path="M180 300 C180 334 272 332 272 366"/></circle><circle class="lp-d" r="3"><animateMotion dur="2.6s" begin="-3.90s" repeatCount="indefinite" path="M180 300 C180 334 272 332 272 366"/></circle><circle class="lp-d t1" r="2.4"><animateMotion dur="2.6s" begin="-3.82s" repeatCount="indefinite" path="M180 300 C180 334 272 332 272 366"/></circle><circle class="lp-d t2" r="1.9"><animateMotion dur="2.6s" begin="-3.74s" repeatCount="indefinite" path="M180 300 C180 334 272 332 272 366"/></circle></svg><figcaption class="fig">FIG.00 — The Nevarro loop</figcaption></figure>
       <div class="two split rev">
         <div class="card line-card">
           <div class="artbox"><svg class="art" viewBox="0 0 360 172" role="img" aria-label="Manual paperwork turning into a working software system">
@@ -407,7 +421,7 @@ footer{background:var(--surface);margin-top:24px}
   <text class="cap" x="61" y="160" text-anchor="middle">WORKFLOW</text>
   <text class="cap e" x="157" y="76" text-anchor="middle">BUILD</text>
   <text class="cap t" x="277" y="160" text-anchor="middle">SYSTEM</text>
-</svg></div>
+</svg><div class="fig">FIG.01 — Workflow to system</div></div>
           <div class="body">
             <div class="k">01 · Technology services</div>
             <h3>Custom technology and AI solutions.</h3>
@@ -442,7 +456,7 @@ footer{background:var(--surface);margin-top:24px}
   <text class="cap t sm" x="309" y="126" text-anchor="middle">ENVIRONMENTS</text>
   <text class="cap" x="57" y="160" text-anchor="middle">ARCHIVES</text>
   <text class="cap" x="309" y="160" text-anchor="middle">IN-HOUSE</text>
-</svg></div>
+</svg><div class="fig">FIG.02 — Archives to models</div></div>
           <div class="body">
             <div class="k">02 · NEV Research Labs</div>
             <h3>Our own models and training environments.</h3>
@@ -459,7 +473,7 @@ footer{background:var(--surface);margin-top:24px}
   <section class="band" id="partners">
     <div class="wrap">
       <div class="head rev">
-        <div class="eyebrow">Enterprise partners</div>
+        <div class="eyebrow"><span class="sn">( 02 )</span>Enterprise partners</div>
         <h2>Who we work with.</h2>
         <p class="lead">We engage with enterprises in more than one way: as a technology partner, and as a buyer of rights.</p>
       </div>
@@ -470,7 +484,7 @@ footer{background:var(--surface);margin-top:24px}
   <section class="band" id="focus">
     <div class="wrap">
       <div class="head rev">
-        <div class="eyebrow">Where we work</div>
+        <div class="eyebrow"><span class="sn">( 03 )</span>Where we work</div>
         <h2>Where the records run deep.</h2>
         <p class="lead">Our focus areas: sectors with real operational complexity and software that has not kept pace.</p>
       </div>
@@ -480,6 +494,16 @@ footer{background:var(--surface);margin-top:24px}
   </section>
 
 
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="head rev">
+        <div class="eyebrow"><span class="sn">( 04 )</span>Questions</div>
+        <h2>Frequently asked.</h2>
+      </div>
+      <div class="faq rev"><details class="qa"><summary><span class="qn">( 01 )</span>What does acquiring rights mean?<i aria-hidden="true"></i></summary><p>We agree in writing, with the company and its counsel, a commercial right to train our own models on its records. The records stay with the company. We hold the right, not the data.</p></details><details class="qa"><summary><span class="qn">( 02 )</span>Does our data leave our systems?<i aria-hidden="true"></i></summary><p>Only as far as the written agreement allows. Personal details are removed before anything is used for training.</p></details><details class="qa"><summary><span class="qn">( 03 )</span>Can we run your service under our own brand?<i aria-hidden="true"></i></summary><p>Yes. Most of our services can be delivered white-label: we build and run them, and you put your name on them.</p></details><details class="qa"><summary><span class="qn">( 04 )</span>How does an engagement start?<i aria-hidden="true"></i></summary><p>With a short conversation about the problem and what you already have. If there is a fit, we scope it in writing before anything is built. Write to <a class="inl" href="mailto:adi@nevarrotech.com">adi@nevarrotech.com</a>.</p></details></div>
+    </div>
+  </section>
 
   <section class="band closing">
     <div class="wrap closing-row rev">
@@ -612,47 +636,6 @@ footer{background:var(--surface);margin-top:24px}
       rr.setAttribute('x',gx);rr.setAttribute('y',gy);rr.setAttribute('width',c);rr.setAttribute('height',c);
       rr.setAttribute('class',b.cls);(back?gB:gF).appendChild(rr);}});
   })();
-</script>
-<script is:inline>
-(function(){
-  var src=document.querySelector('.src'),fork=document.querySelector('.fork'),grid=document.querySelector('.two.split');
-  if(!src||!fork||!grid)return;
-  var wrap=fork.parentNode;
-  function draw(){
-    var cards=grid.children; if(cards.length<2)return;
-    var W=wrap.getBoundingClientRect(),S=src.getBoundingClientRect();
-    if(!W.width)return;
-    var cx=S.left+S.width/2-W.left,sy=S.bottom-W.top+4,r=14,out='',paths=[],ends=[];
-    var C=[0,1].map(function(i){var b=cards[i].getBoundingClientRect();return {l:b.left-W.left,t:b.top-W.top,w:b.width};});
-    var stacked=C[1].t>C[0].t+20;
-    if(!stacked){
-      var mid=sy+(C[0].t-sy)/2;
-      C.forEach(function(c){var x=c.l+c.w/2,d=x<cx?-1:1;
-        paths.push('M'+cx+' '+sy+' V'+(mid-r)+' Q'+cx+' '+mid+' '+(cx+d*r)+' '+mid+' H'+(x-d*r)+' Q'+x+' '+mid+' '+x+' '+(mid+r)+' V'+c.t);
-        ends.push([x,c.t]);});
-    } else {
-      var y1=sy+(C[0].t-sy)/2,rx=C[0].l-11;
-      C.forEach(function(c){var ey=c.t+34;
-        paths.push('M'+cx+' '+sy+' V'+(y1-r)+' Q'+cx+' '+y1+' '+(cx-r)+' '+y1+' H'+(rx+r)+' Q'+rx+' '+y1+' '+rx+' '+(y1+r)+' V'+(ey-r)+' Q'+rx+' '+ey+' '+(rx+r)+' '+ey+' H'+c.l);
-        ends.push([c.l,ey]);});
-    }
-    paths.forEach(function(p,i){
-      var dur=stacked?(i?6:3.6):3.2;
-      out+='<path class="fw" d="'+p+'"/>';
-      [0,dur/2].forEach(function(o){
-        [['',3,0],[' t1',2.5,.09],[' t2',2,.18]].forEach(function(k){
-          out+='<circle class="fd'+k[0]+'" r="'+k[1]+'"><animateMotion dur="'+dur+'s" begin="-'+(o+dur-k[2]).toFixed(2)+'s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .35 1" path="'+p+'"/></circle>';
-        });
-      });
-    });
-    ends.forEach(function(e){out+='<circle class="fe" cx="'+e[0]+'" cy="'+e[1]+'" r="2.6"/>';});
-    fork.setAttribute('viewBox','0 0 '+W.width+' '+W.height);
-    fork.innerHTML=out;
-  }
-  draw(); var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120);});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
-  if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(t);t=setTimeout(draw,60);}).observe(wrap);
-})();
 </script>
 </body>
 </html>
