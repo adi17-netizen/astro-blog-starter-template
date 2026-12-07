@@ -8,7 +8,7 @@ import cloudflare from "@astrojs/cloudflare";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://example.com",
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap({ filter: (page) => !/\/(pricing|support|modernization|research)\/?$/.test(page) })],
 	adapter: cloudflare({
 		platformProxy: {
 			enabled: true,
